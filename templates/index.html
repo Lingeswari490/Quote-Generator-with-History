@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator with History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5eee6;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5c3520;
+        }
+
+        .quote-box {
+            background: #fff8f0;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .quote-text {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .author {
+            color: #75452a;
+            font-weight: bold;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            background: #75452a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4d2c1a;
+        }
+
+        .history-item {
+            padding: 12px;
+            margin-top: 10px;
+            background: #fff8f0;
+            border-left: 4px solid #75452a;
+            border-radius: 5px;
+        }
+
+        .message {
+            color: #c0392b;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>✨ Quote Generator</h1>
+        <p style="text-align:center;">Get inspired with a new quote!</p>
+
+        {% if quote %}
+        <div class="quote-box">
+            <p class="quote-text">"{{ quote.text }}"</p>
+            <p class="author">— {{ quote.author }}</p>
+        </div>
+        {% endif %}
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/" method="GET">
+            <button type="submit">Get New Quote</button>
+        </form>
+
+        <h2>📚 Quote History (Last 10)</h2>
+
+        {% if history %}
+            {% for item in history %}
+            <div class="history-item">
+                <p>"{{ item.text }}"</p>
+                <strong>— {{ item.author }}</strong>
+                <small>{{ item.fetched_at }}</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No quote history yet.</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>
